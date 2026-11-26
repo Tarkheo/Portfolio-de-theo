@@ -1,404 +1,145 @@
 /**
- * FOND ANIMÉ - THÈME LUXE (OR ET VIOLET)
- * Ambiance abstraite et professionnelle
+ * RÉSEAU MAILLÉ LÉGER + LECTEUR AUDIO + ANIMATIONS SYSTÈME
+ * Optimisé 60 FPS (pause auto hors focus, zéro dégradé lourd en boucle)
  */
 
-// ===== CONFIGURATION =====
-const ENDERMAN_CONFIG = {
-    particleCount: 120,    // Un peu moins de particules pour un aspect plus épuré
-    endermanCount: 0,      // On met à 0 pour un aspect abstrait et pro (fini les carrés noirs)
-    starCount: 150,        // Plus d'étoiles pour un effet voie lactée
-    particleSpeed: 0.3,    // Plus lent, plus relaxant
-    endermanSpeed: 0,
-    glowIntensity: 0.6,
-    portalParticles: 50
-};
-
-// ===== COULEURS THÈME LUXE (OR & VIOLET) =====
-const COLORS = {
-    particles: [
-        'rgba(212, 175, 55, 0.8)',   // Or classique
-        'rgba(255, 215, 0, 0.6)',    // Or clair (Gold)
-        'rgba(147, 51, 234, 0.5)',   // Violet clair
-        'rgba(75, 27, 107, 0.7)',    // Violet profond
-        'rgba(230, 194, 122, 0.4)'   // Or pâle
-    ],
-    endermanEyes: 'rgba(212, 175, 55, 1)', // Plus utilisé car endermanCount = 0
-    portal: 'rgba(75, 27, 107, 0.2)',      // Portails très discrets
-    stars: 'rgba(255, 245, 215, 0.7)',     // Étoiles légèrement dorées
-    ambient: 'rgba(10, 3, 15, 0.1)'
-};
-
-// ===== CLASSE PARTICULE =====
-class EndParticle {
-    constructor(canvas) {
-        this.reset(canvas);
-        this.y = Math.random() * canvas.height;
-    }
-
-    reset(canvas) {
-        this.x = Math.random() * canvas.width;
-        this.y = -10;
-        this.size = Math.random() * 3 + 1;
-        this.speedY = Math.random() * ENDERMAN_CONFIG.particleSpeed + 0.2;
-        this.speedX = (Math.random() - 0.5) * 0.3;
-        this.opacity = Math.random() * 0.5 + 0.3;
-        this.color = COLORS.particles[Math.floor(Math.random() * COLORS.particles.length)];
-        this.pulse = Math.random() * Math.PI * 2;
-        this.pulseSpeed = Math.random() * 0.05 + 0.02;
-    }
-
-    update(canvas) {
-        this.y += this.speedY;
-        this.x += this.speedX;
-        this.pulse += this.pulseSpeed;
-        
-        if (this.y > canvas.height + 10 || this.x < -10 || this.x > canvas.width + 10) {
-            this.reset(canvas);
-        }
-    }
-
-    draw(ctx) {
-        const glowSize = this.size * (2 + Math.sin(this.pulse));
-        
-        ctx.save();
-        ctx.globalAlpha = this.opacity * (0.5 + Math.sin(this.pulse) * 0.5);
-        
-        // Effet de lueur
-        const gradient = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, glowSize);
-        gradient.addColorStop(0, this.color);
-        gradient.addColorStop(1, 'rgba(138, 43, 226, 0)');
-        
-        ctx.fillStyle = gradient;
-        ctx.fillRect(this.x - glowSize, this.y - glowSize, glowSize * 2, glowSize * 2);
-        
-        // Particule centrale
-        ctx.fillStyle = this.color;
-        ctx.fillRect(this.x - this.size/2, this.y - this.size/2, this.size, this.size);
-        
-        ctx.restore();
-    }
-}
-
-// ===== CLASSE ÉTOILE =====
-class Star {
-    constructor(canvas) {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 1.5 + 0.5;
-        this.twinkle = Math.random() * Math.PI * 2;
-        this.twinkleSpeed = Math.random() * 0.03 + 0.01;
-    }
-
-    update() {
-        this.twinkle += this.twinkleSpeed;
-    }
-
-    draw(ctx) {
-        const opacity = 0.3 + Math.sin(this.twinkle) * 0.3;
-        ctx.save();
-        ctx.globalAlpha = opacity;
-        ctx.fillStyle = COLORS.stars;
-        ctx.fillRect(this.x - this.size/2, this.y - this.size/2, this.size, this.size);
-        ctx.restore();
-    }
-}
-
-// ===== CLASSE ENDERMAN =====
-class Enderman {
-    constructor(canvas) {
-        this.canvas = canvas;
-        this.reset();
-    }
-
-    reset() {
-        this.x = Math.random() * this.canvas.width;
-        this.y = Math.random() * this.canvas.height;
-        this.width = 8;
-        this.height = 30;
-        this.speedX = (Math.random() - 0.5) * ENDERMAN_CONFIG.endermanSpeed;
-        this.speedY = (Math.random() - 0.5) * ENDERMAN_CONFIG.endermanSpeed;
-        this.teleportTimer = Math.random() * 300 + 200;
-        this.alpha = 0.6;
-        this.particles = [];
-    }
-
-    teleport() {
-        for (let i = 0; i < 10; i++) {
-            this.particles.push({
-                x: this.x + this.width/2,
-                y: this.y + Math.random() * this.height,
-                vx: (Math.random() - 0.5) * 2,
-                vy: (Math.random() - 0.5) * 2,
-                life: 30
-            });
-        }
-        
-        this.x = Math.random() * this.canvas.width;
-        this.y = Math.random() * this.canvas.height;
-        this.speedX = (Math.random() - 0.5) * ENDERMAN_CONFIG.endermanSpeed;
-        this.speedY = (Math.random() - 0.5) * ENDERMAN_CONFIG.endermanSpeed;
-        this.teleportTimer = Math.random() * 300 + 200;
-    }
-
-    update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
-        
-        if (this.x < 0 || this.x > this.canvas.width - this.width) this.speedX *= -1;
-        if (this.y < 0 || this.y > this.canvas.height - this.height) this.speedY *= -1;
-        
-        this.teleportTimer--;
-        if (this.teleportTimer <= 0) {
-            this.teleport();
-        }
-        
-        this.particles = this.particles.filter(p => {
-            p.x += p.vx;
-            p.y += p.vy;
-            p.life--;
-            return p.life > 0;
-        });
-    }
-
-    draw(ctx) {
-        this.particles.forEach(p => {
-            ctx.save();
-            ctx.globalAlpha = p.life / 30;
-            ctx.fillStyle = COLORS.particles[0];
-            ctx.fillRect(p.x - 1, p.y - 1, 2, 2);
-            ctx.restore();
-        });
-        
-        ctx.save();
-        ctx.globalAlpha = this.alpha;
-        
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.9)';
-        ctx.fillRect(this.x, this.y, this.width, this.height);
-        
-        ctx.fillRect(this.x - 2, this.y - 10, this.width + 4, 10);
-        
-        ctx.fillStyle = COLORS.endermanEyes;
-        ctx.fillRect(this.x + 1, this.y - 8, 2, 3);
-        ctx.fillRect(this.x + 5, this.y - 8, 2, 3);
-        
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = COLORS.endermanEyes;
-        ctx.fillRect(this.x + 1, this.y - 8, 2, 3);
-        ctx.fillRect(this.x + 5, this.y - 8, 2, 3);
-        
-        ctx.restore();
-    }
-}
-
-class PortalParticle {
-    constructor(centerX, centerY) {
-        this.centerX = centerX;
-        this.centerY = centerY;
-        this.angle = Math.random() * Math.PI * 2;
-        this.radius = Math.random() * 80 + 20;
-        this.speed = Math.random() * 0.02 + 0.01;
-        this.size = Math.random() * 2 + 1;
-        this.opacity = Math.random() * 0.5 + 0.3;
-    }
-
-    update() {
-        this.angle += this.speed;
-        this.x = this.centerX + Math.cos(this.angle) * this.radius;
-        this.y = this.centerY + Math.sin(this.angle) * this.radius;
-    }
-
-    draw(ctx) {
-        ctx.save();
-        ctx.globalAlpha = this.opacity;
-        ctx.fillStyle = COLORS.portal;
-        ctx.fillRect(this.x - this.size/2, this.y - this.size/2, this.size, this.size);
-        ctx.restore();
-    }
-}
-
-class EndermanBackground {
+// ===== 1. FOND RÉSEAU MAILLÉ INTERACTIF (SISR) =====
+class NetworkBackground {
     constructor(canvasId) {
         this.canvas = document.getElementById(canvasId);
         if (!this.canvas) {
-            this.canvas = this.createCanvas(canvasId);
+            this.canvas = document.createElement('canvas');
+            this.canvas.id = canvasId;
+            this.canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;';
+            document.body.insertBefore(this.canvas, document.body.firstChild);
         }
-        
+
         this.ctx = this.canvas.getContext('2d');
-        this.particles = [];
-        this.stars = [];
-        this.endermen = [];
-        this.portalParticles = [];
+        this.nodes = [];
         this.isRunning = false;
-        
-        this.resizeCanvas();
-        window.addEventListener('resize', () => this.resizeCanvas());
-        
-        this.init();
+        this.rafId = null;
+        this.mouse = { x: -9999, y: -9999 };
+
+        this.resize();
+        this.initNodes();
+
+        window.addEventListener('resize', () => {
+            this.resize();
+            this.initNodes();
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            this.mouse.x = e.clientX;
+            this.mouse.y = e.clientY;
+        }, { passive: true });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) this.stop();
+            else this.start();
+        });
     }
 
-    createCanvas(canvasId) {
-        const canvas = document.createElement('canvas');
-        canvas.id = canvasId;
-        canvas.style.position = 'fixed';
-        canvas.style.top = '0';
-        canvas.style.left = '0';
-        canvas.style.width = '100%';
-        canvas.style.height = '100%';
-        canvas.style.zIndex = '-1';
-        canvas.style.pointerEvents = 'none';
-        
-        document.body.insertBefore(canvas, document.body.firstChild);
-        return canvas;
-    }
-
-    resizeCanvas() {
+    resize() {
         this.canvas.width = window.innerWidth;
         this.canvas.height = window.innerHeight;
     }
 
-    init() {
-        for (let i = 0; i < ENDERMAN_CONFIG.starCount; i++) {
-            this.stars.push(new Star(this.canvas));
-        }
-        
-        for (let i = 0; i < ENDERMAN_CONFIG.particleCount; i++) {
-            this.particles.push(new EndParticle(this.canvas));
-        }
-        
-        for (let i = 0; i < ENDERMAN_CONFIG.endermanCount; i++) {
-            this.endermen.push(new Enderman(this.canvas));
-        }
-        
-        const centerX = this.canvas.width / 2;
-        const centerY = this.canvas.height / 2;
-        for (let i = 0; i < ENDERMAN_CONFIG.portalParticles; i++) {
-            this.portalParticles.push(new PortalParticle(centerX, centerY));
-        }
-    }
-
-    drawBackground() {
-        const gradient = this.ctx.createLinearGradient(0, 0, 0, this.canvas.height);
-        gradient.addColorStop(0, '#0a0015');
-        gradient.addColorStop(0.5, '#1a0a2e');
-        gradient.addColorStop(1, '#0f051d');
-        
-        this.ctx.fillStyle = gradient;
-        this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+    initNodes() {
+        const isMobile = window.innerWidth < 768;
+        const count = isMobile ? 18 : 34;
+        this.nodes = Array.from({ length: count }, (_, i) => ({
+            x: Math.random() * this.canvas.width,
+            y: Math.random() * this.canvas.height,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.35,
+            r: i % 4 === 0 ? 2.2 : 1.5,
+            isGold: i % 3 === 0
+        }));
     }
 
     animate() {
         if (!this.isRunning) return;
-        
-        this.drawBackground();
-        
-        this.stars.forEach(star => {
-            star.update();
-            star.draw(this.ctx);
-        });
-        
-        this.portalParticles.forEach(particle => {
-            particle.update();
-            particle.draw(this.ctx);
-        });
-        
-        this.particles.forEach(particle => {
-            particle.update(this.canvas);
-            particle.draw(this.ctx);
-        });
-        
-        this.endermen.forEach(enderman => {
-            enderman.update();
-            enderman.draw(this.ctx);
-        });
-        
-        requestAnimationFrame(() => this.animate());
+
+        const { ctx, canvas, nodes, mouse } = this;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const maxDist = 145;
+        const maxDistSq = maxDist * maxDist;
+
+        for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+            a.x += a.vx;
+            a.y += a.vy;
+
+            if (a.x < 0 || a.x > canvas.width) a.vx *= -1;
+            if (a.y < 0 || a.y > canvas.height) a.vy *= -1;
+
+            // Connexions entre nœuds proches
+            for (let j = i + 1; j < nodes.length; j++) {
+                const b = nodes[j];
+                const dx = a.x - b.x;
+                const dy = a.y - b.y;
+                const dSq = dx * dx + dy * dy;
+
+                if (dSq < maxDistSq) {
+                    const alpha = (1 - dSq / maxDistSq) * 0.22;
+                    ctx.strokeStyle = a.isGold
+                        ? `rgba(212, 175, 55, ${alpha})`
+                        : `rgba(124, 58, 237, ${alpha * 1.2})`;
+                    ctx.lineWidth = 0.8;
+                    ctx.beginPath();
+                    ctx.moveTo(a.x, a.y);
+                    ctx.lineTo(b.x, b.y);
+                    ctx.stroke();
+                }
+            }
+
+            // Liaison discrète vers le curseur
+            const mdx = a.x - mouse.x;
+            const mdy = a.y - mouse.y;
+            const mdSq = mdx * mdx + mdy * mdy;
+            if (mdSq < 22500) {
+                const mAlpha = (1 - mdSq / 22500) * 0.35;
+                ctx.strokeStyle = `rgba(212, 175, 55, ${mAlpha})`;
+                ctx.lineWidth = 0.9;
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(mouse.x, mouse.y);
+                ctx.stroke();
+            }
+
+            // Point du nœud
+            ctx.fillStyle = a.isGold ? 'rgba(212, 175, 55, 0.7)' : 'rgba(167, 139, 250, 0.55)';
+            ctx.beginPath();
+            ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        this.rafId = requestAnimationFrame(() => this.animate());
     }
 
     start() {
         if (!this.isRunning) {
             this.isRunning = true;
             this.animate();
-            console.log('Fond démarré !');
         }
     }
 
     stop() {
         this.isRunning = false;
-        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-        console.log('Fond arrêté');
-    }
-
-    toggle() {
-        if (this.isRunning) {
-            this.stop();
-        } else {
-            this.start();
-        }
+        if (this.rafId) cancelAnimationFrame(this.rafId);
     }
 }
 
-function initEndermanBackground(canvasId = 'enderman-background', autoStart = true) {
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => {
-            createBackground(canvasId, autoStart);
-        });
-    } else {
-        createBackground(canvasId, autoStart);
-    }
-}
-
-function createBackground(canvasId, autoStart) {
-    window.endermanBackground = new EndermanBackground(canvasId);
-    
-    if (autoStart) {
-        window.endermanBackground.start();
-    }
-    
-    window.startEndermanBackground = () => window.endermanBackground.start();
-    window.stopEndermanBackground = () => window.endermanBackground.stop();
-    window.toggleEndermanBackground = () => window.endermanBackground.toggle();
-}
-
-// ===== AUTO-DÉMARRAGE =====
-initEndermanBackground();
-
-if (typeof module !== 'undefined' && module.exports) {
-    module.exports = {
-        EndermanBackground,
-        initEndermanBackground
-    };
-}
-
-
+// ===== 2. PLAYLIST & LECTEUR AUDIO =====
 const MINECRAFT_PLAYLIST = [
-    {
-        title: "C418 - Aria Math",
-        src: "audio/minecraft/Aria Math.mp3"
-    },
-    {
-        title: "C418 - Haggstrom",
-        src: "audio/minecraft/Haggstrom.mp3"
-    },
-    {
-        title: "C418 - Mice On Venus",
-        src: "audio/minecraft/Mice On Venus.mp3"
-    },
-    {
-        title: "C418 - Subwoofer Lullaby",
-        src: "audio/minecraft/Subwoofer Lullaby.mp3"
-    },
-    {
-        title: "C418 - Sweden",
-        src: "audio/minecraft/Sweden.mp3"
-    }
+    { title: "C418 - Aria Math", src: "audio/minecraft/Aria Math.mp3" },
+    { title: "C418 - Haggstrom", src: "audio/minecraft/Haggstrom.mp3" },
+    { title: "C418 - Mice On Venus", src: "audio/minecraft/Mice On Venus.mp3" },
+    { title: "C418 - Subwoofer Lullaby", src: "audio/minecraft/Subwoofer Lullaby.mp3" },
+    { title: "C418 - Sweden", src: "audio/minecraft/Sweden.mp3" }
 ];
-
 window.MINECRAFT_PLAYLIST = MINECRAFT_PLAYLIST;
-
-document.addEventListener('DOMContentLoaded', function() {
-    initAudioPlayer();
-});
 
 function initAudioPlayer() {
     const audio = document.getElementById('backgroundMusic');
@@ -406,131 +147,84 @@ function initAudioPlayer() {
     const playIcon = document.getElementById('playIcon');
     const volumeSlider = document.getElementById('volumeSlider');
     const volumeIcon = document.getElementById('volumeIcon');
-    const audioPlayer = document.getElementById('audioPlayer');
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
     const trackInfo = document.getElementById('trackInfo');
     const trackNumber = document.getElementById('trackNumber');
-    const vinylRecord = document.getElementById('vinylRecord'); // Notre vinyle !
+    const vinylRecord = document.getElementById('vinylRecord');
 
-    if (!audio || !playPauseBtn || !playIcon || !volumeSlider || !volumeIcon || 
-        !audioPlayer || !prevBtn || !nextBtn || !trackInfo || !trackNumber || !vinylRecord) {
-        console.error('Certains éléments du lecteur audio sont manquants');
-        return;
-    }
+    if (!audio || !playPauseBtn || !playIcon || !volumeSlider || !volumeIcon || !prevBtn || !nextBtn || !trackInfo || !trackNumber) return;
 
-    if (!window.MINECRAFT_PLAYLIST || window.MINECRAFT_PLAYLIST.length === 0) {
-        console.error('Playlist non trouvée ou vide');
-        return;
-    }
-
-    const playlist = window.MINECRAFT_PLAYLIST;
+    const getIcon = (name, size) => (typeof ICON === 'function' ? ICON(name, size) : '');
     let currentTrack = 0;
     let previousVolume = 0.7;
-    let isMinimized = false;
 
-    // Icônes Lucide initiales (remplacent les emojis)
-    prevBtn.innerHTML = ICON('skip-back', 18);
-    nextBtn.innerHTML = ICON('skip-forward', 18);
-    playIcon.innerHTML = ICON('play', 22);
+    prevBtn.innerHTML = getIcon('skip-back', 17);
+    nextBtn.innerHTML = getIcon('skip-forward', 17);
+    playIcon.innerHTML = getIcon('play', 20);
 
-    audio.volume = 0.7;
-    updateVolumeIcon(audio.volume);
-    loadTrack(currentTrack);
-
-    function loadTrack(index) {
-        if (index < 0 || index >= playlist.length) return;
-        
-        const track = playlist[index];
-        const wasPlaying = !audio.paused;
-        
-        audio.src = track.src;
-        audio.load();
-        
-        trackInfo.textContent = track.title;
-        trackNumber.textContent = `${index + 1}/${playlist.length}`;
-        
-        if (wasPlaying) {
-            audio.play().then(() => {
-                playIcon.innerHTML = ICON('pause', 22);
-                vinylRecord.classList.add('playing'); // Fait tourner le disque
-            }).catch(error => {
-                console.error('Erreur lors de la lecture:', error);
-                playIcon.innerHTML = ICON('play', 22);
-                vinylRecord.classList.remove('playing');
-            });
-        }
-        
-        console.log(`Piste chargée: ${track.title}`);
+    function updateVolumeIcon(vol) {
+        if (vol === 0) volumeIcon.innerHTML = getIcon('volume-x', 17);
+        else if (vol < 0.5) volumeIcon.innerHTML = getIcon('volume-1', 17);
+        else volumeIcon.innerHTML = getIcon('volume-2', 17);
     }
 
-    playPauseBtn.addEventListener('click', function() {
+    function loadTrack(index) {
+        const track = MINECRAFT_PLAYLIST[index];
+        if (!track) return;
+        const wasPlaying = !audio.paused;
+        audio.src = track.src;
+        audio.load();
+        trackInfo.textContent = track.title;
+        trackNumber.textContent = `${index + 1}/${MINECRAFT_PLAYLIST.length}`;
+
+        if (wasPlaying) {
+            audio.play().then(() => {
+                playIcon.innerHTML = getIcon('pause', 20);
+                vinylRecord?.classList.add('playing');
+            }).catch(() => {
+                playIcon.innerHTML = getIcon('play', 20);
+            });
+        }
+    }
+
+    audio.volume = 0.7;
+    updateVolumeIcon(0.7);
+    loadTrack(0);
+
+    playPauseBtn.addEventListener('click', () => {
         if (audio.paused) {
             audio.play().then(() => {
-                playIcon.innerHTML = ICON('pause', 22);
-                vinylRecord.classList.add('playing'); // Fait tourner le disque
-                console.log('Lecture démarrée');
-            }).catch(error => {
-                console.error('Erreur lors de la lecture:', error);
-                alert('Impossible de démarrer la lecture. Vérifiez que le fichier audio existe.');
-            });
+                playIcon.innerHTML = getIcon('pause', 20);
+                vinylRecord?.classList.add('playing');
+            }).catch(() => {});
         } else {
             audio.pause();
-            playIcon.innerHTML = ICON('play', 22);
-            vinylRecord.classList.remove('playing'); // Arrête de faire tourner le disque
-            console.log('Lecture en pause');
+            playIcon.innerHTML = getIcon('play', 20);
+            vinylRecord?.classList.remove('playing');
         }
     });
 
-    prevBtn.addEventListener('click', function() {
-        currentTrack--;
-        if (currentTrack < 0) {
-            currentTrack = playlist.length - 1;
-        }
+    prevBtn.addEventListener('click', () => {
+        currentTrack = (currentTrack - 1 + MINECRAFT_PLAYLIST.length) % MINECRAFT_PLAYLIST.length;
         loadTrack(currentTrack);
-        
-        prevBtn.style.transform = 'scale(0.9)';
-        setTimeout(() => {
-            prevBtn.style.transform = 'scale(1)';
-        }, 100);
     });
 
-    nextBtn.addEventListener('click', function() {
-        currentTrack++;
-        if (currentTrack >= playlist.length) {
-            currentTrack = 0;
-        }
+    nextBtn.addEventListener('click', () => {
+        currentTrack = (currentTrack + 1) % MINECRAFT_PLAYLIST.length;
         loadTrack(currentTrack);
-        
-        nextBtn.style.transform = 'scale(0.9)';
-        setTimeout(() => {
-            nextBtn.style.transform = 'scale(1)';
-        }, 100);
     });
 
-    audio.addEventListener('ended', function() {
-        currentTrack++;
-        if (currentTrack >= playlist.length) {
-            currentTrack = 0;
-        }
-        loadTrack(currentTrack);
-        
-        audio.play().then(() => {
-            playIcon.innerHTML = ICON('pause', 22);
-            vinylRecord.classList.add('playing');
-        }).catch(error => {
-            console.error('Erreur lecture auto:', error);
-        });
+    audio.addEventListener('ended', () => nextBtn.click());
+
+    volumeSlider.addEventListener('input', (e) => {
+        const vol = e.target.value / 100;
+        audio.volume = vol;
+        if (vol > 0) previousVolume = vol;
+        updateVolumeIcon(vol);
     });
 
-    volumeSlider.addEventListener('input', function(e) {
-        const volume = e.target.value / 100;
-        audio.volume = volume;
-        previousVolume = volume > 0 ? volume : previousVolume;
-        updateVolumeIcon(volume);
-    });
-
-    volumeIcon.addEventListener('click', function() {
+    volumeIcon.addEventListener('click', () => {
         if (audio.volume > 0) {
             previousVolume = audio.volume;
             audio.volume = 0;
@@ -542,125 +236,227 @@ function initAudioPlayer() {
             updateVolumeIcon(previousVolume);
         }
     });
-
-    function updateVolumeIcon(volume) {
-        if (volume === 0) {
-            volumeIcon.innerHTML = ICON('volume-x', 18);
-        } else if (volume < 0.5) {
-            volumeIcon.innerHTML = ICON('volume-1', 18);
-        } else {
-            volumeIcon.innerHTML = ICON('volume-2', 18);
-        }
-    }
-
-    audio.addEventListener('error', function(e) {
-        console.error('Erreur de chargement audio:', e);
-        playIcon.innerHTML = ICON('play', 22);
-        trackInfo.textContent = 'Erreur: Fichier introuvable';
-        trackInfo.style.color = '#ff6b6b';
-        vinylRecord.classList.remove('playing');
-    });
-
-    audio.addEventListener('loadeddata', function() {
-        console.log('Audio chargé avec succès');
-        trackInfo.style.color = 'white';
-    });
-
-    document.addEventListener('keydown', function(e) {
-        if (e.code === 'Space' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
-            e.preventDefault();
-            playPauseBtn.click();
-        }
-        
-        if (e.code === 'ArrowLeft') {
-            e.preventDefault();
-            prevBtn.click();
-        }
-        
-        if (e.code === 'ArrowRight') {
-            e.preventDefault();
-            nextBtn.click();
-        }
-        
-        if (e.code === 'ArrowUp') {
-            e.preventDefault();
-            const newVolume = Math.min(100, parseInt(volumeSlider.value) + 5);
-            volumeSlider.value = newVolume;
-            volumeSlider.dispatchEvent(new Event('input'));
-        }
-        
-        if (e.code === 'ArrowDown') {
-            e.preventDefault();
-            const newVolume = Math.max(0, parseInt(volumeSlider.value) - 5);
-            volumeSlider.value = newVolume;
-            volumeSlider.dispatchEvent(new Event('input'));
-        }
-        
-        if (e.code === 'KeyM') {
-            e.preventDefault();
-            volumeIcon.click();
-        }
-    });
-
-    console.log('Lecteur vinyle initialisé !');
 }
 
-window.playAudio = function() {
-    const audio = document.getElementById('backgroundMusic');
-    if (audio) {
-        audio.play();
-        document.getElementById('vinylRecord')?.classList.add('playing');
-    }
-};
-
-window.pauseAudio = function() {
-    const audio = document.getElementById('backgroundMusic');
-    if (audio) {
-        audio.pause();
-        document.getElementById('vinylRecord')?.classList.remove('playing');
-    }
-};
-
-window.nextTrack = function() {
-    const btn = document.getElementById('nextBtn');
-    if (btn) btn.click();
-};
-
-window.prevTrack = function() {
-    const btn = document.getElementById('prevBtn');
-    if (btn) btn.click();
-};
-
-window.setVolume = function(volume) {
-    const audio = document.getElementById('backgroundMusic');
-    const slider = document.getElementById('volumeSlider');
-    if (audio && slider) {
-        audio.volume = volume;
-        slider.value = volume * 100;
-    }
-};
-
-/* Le menu hamburger + l'accordéon des sous-menus vivent désormais
-   dans js/navbar.js (source unique, chargée sur toutes les pages). */
-
-// ===== TILT 3D DE LA PHOTO DE PROFIL (accueil) =====
+// ===== 3. TILT 3D AVATAR =====
 function initAvatarTilt() {
     const av = document.querySelector('.about-avatar .avatar');
-    if (!av) return; // seulement sur l'accueil
-
-    const MAX = 14; // inclinaison max en degrés
+    if (!av) return;
+    const MAX = 12;
 
     av.addEventListener('mousemove', (e) => {
         const r = av.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;  // -0.5 .. 0.5
+        const px = (e.clientX - r.left) / r.width - 0.5;
         const py = (e.clientY - r.top) / r.height - 0.5;
-        av.style.transform =
-            `perspective(900px) rotateY(${px * MAX}deg) rotateX(${-py * MAX}deg) scale(1.06)`;
+        av.style.transform = `perspective(900px) rotateY(${px * MAX}deg) rotateX(${-py * MAX}deg) scale(1.04)`;
     });
 
     av.addEventListener('mouseleave', () => {
-        av.style.transform = ''; // retour à plat en douceur
+        av.style.transform = '';
     });
 }
 
-document.addEventListener('DOMContentLoaded', initAvatarTilt);
+// ===== 4. DÉCODAGE TEXTE INFORMATIQUE (SCRAMBLE) =====
+function scrambleElement(el) {
+    if (!el || el.dataset.scrambled === 'true') return;
+    el.dataset.scrambled = 'true';
+
+    const originalText = el.dataset.originalText || el.textContent.trim();
+    el.dataset.originalText = originalText;
+
+    const glyphs = '01#/$%&*<>';
+    const duration = 550;
+    const start = performance.now();
+
+    function step(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const revealedCount = Math.floor(progress * originalText.length);
+
+        let output = '';
+        for (let i = 0; i < originalText.length; i++) {
+            const ch = originalText[i];
+            if (ch === ' ' || i < revealedCount) {
+                output += ch;
+            } else {
+                output += glyphs[Math.floor(Math.random() * glyphs.length)];
+            }
+        }
+        el.textContent = output;
+
+        if (progress < 1) {
+            requestAnimationFrame(step);
+        } else {
+            el.textContent = originalText;
+        }
+    }
+
+    requestAnimationFrame(step);
+}
+
+// ===== 5. NAVBAR : SCROLL EFFECT & LIEN ACTIF =====
+function initNavbarEnhancements() {
+    const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+
+    // Attendre brièvement que navbar.js injecte la navigation
+    setTimeout(() => {
+        const nav = document.querySelector('header nav');
+        if (!nav) return;
+
+        // Surligner la page courante
+        nav.querySelectorAll('a[href]').forEach(link => {
+            const href = link.getAttribute('href');
+            if (href === currentFile || (currentFile === '' && href === 'index.html')) {
+                link.classList.add('is-active');
+            }
+        });
+
+        // Effet verre compact au défilement
+        const onScroll = () => {
+            nav.classList.toggle('is-scrolled', window.scrollY > 24);
+        };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+    }, 50);
+}
+
+// ===== 6. HALO SPOTLIGHT SUR LES CARTES =====
+function initCardSpotlight() {
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+
+    document.querySelectorAll('.spotlight-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        }, { passive: true });
+    });
+}
+
+// ===== 7. PRELOADER BOOT SYSTÈME =====
+function triggerHeroAnimations() {
+    document.querySelectorAll('.hero-stage .reveal-fade, .hero-stage .reveal-up')
+        .forEach(el => el.classList.add('is-revealed'));
+
+    const heroTitle = document.querySelector('.hero-stage [data-scramble]');
+    if (heroTitle) scrambleElement(heroTitle);
+}
+
+function initPageLoader() {
+    const loader = document.getElementById('siteLoader');
+    const percentEl = document.getElementById('loaderPercent');
+    const barEl = document.getElementById('loaderBarFill');
+    const logsEl = document.getElementById('loaderLogs');
+
+    const bootSteps = [
+        '[OK] Mounting /dev/nvme0n1p2 (SISR)...',
+        '[OK] Starting vlan-trunk.service...',
+        '[OK] Loading firewall & hardening rules...',
+        '[OK] Environment ready.'
+    ];
+
+    const finishLoader = () => {
+        if (!loader || loader.classList.contains('is-done')) return;
+        percentEl.textContent = '100%';
+        if (barEl) barEl.style.width = '100%';
+        if (logsEl) logsEl.textContent = bootSteps[3];
+        loader.classList.add('is-done');
+        document.body.classList.remove('is-loading');
+        triggerHeroAnimations();
+    };
+
+    if (!loader || !percentEl) {
+        document.body.classList.remove('is-loading');
+        triggerHeroAnimations();
+        return;
+    }
+
+    const safetyTimer = setTimeout(finishLoader, 1300);
+
+    let progress = 0;
+    const interval = setInterval(() => {
+        progress += Math.floor(Math.random() * 18) + 12;
+        if (progress >= 100) {
+            clearInterval(interval);
+            clearTimeout(safetyTimer);
+            percentEl.textContent = '100%';
+            if (barEl) barEl.style.width = '100%';
+            if (logsEl) logsEl.textContent = bootSteps[3];
+            setTimeout(finishLoader, 180);
+        } else {
+            percentEl.textContent = `${progress}%`;
+            if (barEl) barEl.style.width = `${progress}%`;
+            if (logsEl) {
+                const stepIdx = Math.min(Math.floor((progress / 100) * 3), 2);
+                logsEl.textContent = bootSteps[stepIdx];
+            }
+        }
+    }, 35);
+
+    window.addEventListener('pageshow', finishLoader);
+}
+
+// ===== 8. RÉVÉLATIONS AU SCROLL & ACCORDÉON =====
+function initScrollReveals() {
+    const targets = document.querySelectorAll('.section-split-title, .reveal-strike, .reveal-fade, .reveal-up');
+    if (!('IntersectionObserver' in window)) {
+        targets.forEach(t => {
+            t.classList.add('is-revealed');
+            if (t.hasAttribute('data-scramble')) scrambleElement(t);
+        });
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                if (entry.target.hasAttribute('data-scramble')) {
+                    scrambleElement(entry.target);
+                }
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.14 });
+
+    targets.forEach(target => observer.observe(target));
+}
+
+function initAccordion() {
+    const items = document.querySelectorAll('.accordion-item');
+    items.forEach(item => {
+        const trigger = item.querySelector('.accordion-trigger');
+        const panel = item.querySelector('.accordion-panel');
+        if (!trigger || !panel) return;
+
+        trigger.addEventListener('click', () => {
+            const isOpen = item.classList.contains('is-open');
+
+            items.forEach(other => {
+                other.classList.remove('is-open');
+                other.querySelector('.accordion-trigger')?.setAttribute('aria-expanded', 'false');
+                const otherPanel = other.querySelector('.accordion-panel');
+                if (otherPanel) otherPanel.style.maxHeight = null;
+            });
+
+            if (!isOpen) {
+                item.classList.add('is-open');
+                trigger.setAttribute('aria-expanded', 'true');
+                panel.style.maxHeight = `${panel.scrollHeight}px`;
+            }
+        });
+    });
+}
+
+// ===== INITIALISATION GLOBALE =====
+document.addEventListener('DOMContentLoaded', () => {
+    window.networkBackground = new NetworkBackground('enderman-background');
+    window.networkBackground.start();
+
+    initNavbarEnhancements();
+    initAudioPlayer();
+    initAvatarTilt();
+    initCardSpotlight();
+    initScrollReveals();
+    initAccordion();
+    initPageLoader();
+});
