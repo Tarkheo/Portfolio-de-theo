@@ -1,86 +1,218 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <!-- ============================================ -->
-    <!-- ============ EN-TETE DU DOCUMENT =========== -->
-    <!-- ============================================ -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Portfolio de Théo - projets, CV, contact et compétences.">
-    <title>Le Portfolio de Théo</title>
+    <meta name="description" content="Portfolio de Théo Dautrevaux - BTS SIO SISR, projets, labs, CV et compétences.">
+    <title>Théo Dautrevaux — Portfolio SISR</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" type="image/png" href="images/favicon.png">
 </head>
-<body>
-    <!-- ############################################ -->
-    <!-- #  BARRE DE NAVIGATION (injectée par navbar.js) -->
-    <!-- ############################################ -->
+<body class="is-loading">
+    <!-- 1. ÉCRAN DE BOOT SYSTÈME (RAPIDE & LÉGER) -->
+    <div id="siteLoader" class="site-loader" aria-hidden="true">
+        <div class="loader-top">
+            <span class="loader-brand">TD // SYS_PORTFOLIO</span>
+            <span class="loader-tag">BTS SIO • SISR</span>
+        </div>
+
+        <div class="loader-center">
+            <div class="loader-percent" id="loaderPercent">0%</div>
+            <div class="loader-bar"><div class="loader-bar-fill" id="loaderBarFill"></div></div>
+            <div class="loader-logs" id="loaderLogs">[OK] Chargement du noyau graphique...</div>
+        </div>
+
+        <div class="loader-bottom">
+            <span>HOST: THEO-SISR.LOCAL</span>
+            <span>STATUS: READY</span>
+        </div>
+    </div>
+
+    <!-- Barre de navigation partagée (injectée par navbar.js) -->
     <script src="js/navbar.js"></script>
 
-    <!-- ############################################ -->
-    <!-- #  CONTENU PRINCIPAL                        # -->
-    <!-- ############################################ -->
-    <section class="texteaccueil about-section">
-        <div class="about-grid">
-            <div class="about-avatar">
-                <!-- ######################################## -->
-                <!-- #  BLOC AVATAR / MUSIQUE                # -->
-                <!-- ######################################## -->
-                <div class="avatar-float">
-                    <img src="images/persomoi.png" alt="Avatar" class="avatar">
-                </div>
-                <div class="vinyl-player-container" id="audioPlayer">
-                    <div class="vinyl-record" id="vinylRecord"></div>
-                    <div class="vinyl-info">
-                        <div id="trackInfo" class="track-title">Sélectionnez une piste</div>
+    <!-- 2. CONTENU PRINCIPAL -->
+    <main class="portfolio-main">
+        <section class="texteaccueil about-section hero-stage">
+            <div class="hero-kicker reveal-fade">
+                <span class="status-dot"></span>
+                <span>SYS_ONLINE • DISPONIBLE STAGE &amp; ALTERNANCE SISR</span>
+            </div>
+
+            <h1 class="hero-giant-title" data-scramble>THÉO DAUTREVAUX</h1>
+            <p class="hero-lead reveal-fade">
+                Administration Systèmes, Réseaux Cisco &amp; Cybersécurité — Bienvenue sur mon environnement technique.
+            </p>
+
+            <div class="about-grid">
+                <!-- Colonne gauche : Avatar 3D + Lecteur audio -->
+                <div class="about-avatar reveal-up">
+                    <div class="avatar-float">
+                        <img src="images/persomoi.png" alt="Avatar de Théo" class="avatar">
                     </div>
 
-                    <div class="vinyl-controls">
-                        <button id="prevBtn" class="ctrl-btn" aria-label="Piste précédente"></button>
-                        <button id="playPauseBtn" class="ctrl-btn play-btn" aria-label="Lecture / pause"><span id="playIcon"></span></button>
-                        <button id="nextBtn" class="ctrl-btn" aria-label="Piste suivante"></button>
+                    <div class="vinyl-player-container" id="audioPlayer">
+                        <div class="vinyl-record" id="vinylRecord"></div>
+                        <div class="vinyl-info">
+                            <div id="trackInfo" class="track-title">Sélectionnez une piste</div>
+                        </div>
+
+                        <div class="vinyl-controls">
+                            <button id="prevBtn" class="ctrl-btn" aria-label="Piste précédente"></button>
+                            <button id="playPauseBtn" class="ctrl-btn play-btn" aria-label="Lecture / pause"><span id="playIcon"></span></button>
+                            <button id="nextBtn" class="ctrl-btn" aria-label="Piste suivante"></button>
+                        </div>
+
+                        <div class="track-progress">
+                            <span id="trackNumber">1/5</span>
+                            <div class="volume-container">
+                                <span id="volumeIcon" style="cursor:pointer;" aria-label="Couper le son"></span>
+                                <input type="range" id="volumeSlider" min="0" max="100" value="70" aria-label="Volume">
+                            </div>
+                        </div>
+
+                        <audio id="backgroundMusic" src=""></audio>
                     </div>
-                    
-                    <div class="track-progress">
-                        <span id="trackNumber">1/10</span>
-                        <div class="volume-container">
-                            <span id="volumeIcon" style="cursor:pointer;" aria-label="Couper le son"></span>
-                            <input type="range" id="volumeSlider" min="0" max="100" value="70">
+                </div>
+
+                <!-- Colonne droite : Carte À propos intégrée et équilibrée -->
+                <div class="about-text spotlight-card reveal-up" style="--delay: 0.1s">
+                    <div class="about-header-row">
+                        <div class="about-box">
+                            <span class="prompt-prefix">~/</span>À propos
+                        </div>
+                        <a href="https://github.com/tarkheo" target="_blank" rel="noopener noreferrer" class="github-link" aria-label="Lien GitHub">
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                                <path d="M12 0.297c-6.63 0-12 5.373-12 12 0 5.301 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.744.083-.729.083-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.775.418-1.305.76-1.605-2.665-.305-5.466-1.335-5.466-5.93 0-1.31.47-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.435.375.81 1.11.81 2.235 0 1.615-.015 2.915-.015 3.31 0 .315.21.69.825.57 4.77-1.59 8.205-6.09 8.205-11.39 0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                            <span>GitHub</span>
+                        </a>
+                    </div>
+
+                    <p class="about-bio">
+                        Je m'appelle <strong>Théo</strong>, étudiant en <strong>BTS SIO option SISR</strong> passionné par les infrastructures systèmes, les réseaux Cisco et la cybersécurité. Sur ce portfolio, tu retrouveras mes <strong>TP et labs de cours</strong>, mes <strong>projets techniques</strong> ainsi que mes <strong>rapports de stage</strong>. Bonne visite !
+                    </p>
+
+                    <div class="stack-pills">
+                        <div class="stack-pill">
+                            <span class="stack-label">SYSTÈMES</span>
+                            <span class="stack-value">Proxmox VE • Linux • Active Directory</span>
+                        </div>
+                        <div class="stack-pill">
+                            <span class="stack-label">RÉSEAU &amp; SÉCU</span>
+                            <span class="stack-value">Cisco VLAN • pfSense • Nmap</span>
+                        </div>
+                        <div class="stack-pill">
+                            <span class="stack-label">AUTOMATISATION</span>
+                            <span class="stack-value">Docker • Bash • PowerShell</span>
                         </div>
                     </div>
 
-                    <audio id="backgroundMusic" src=""></audio>
-                </div>
-            </div>
-            <div class="about-text">
-                <div class="about-header-row">
-                    <div class="about-box">À propos</div>
-                    <a href="https://github.com/tarkheo" target="_blank" rel="noopener noreferrer" class="github-link" aria-label="Lien GitHub">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-                            <path d="M12 0.297c-6.63 0-12 5.373-12 12 0 5.301 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.744.083-.729.083-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.775.418-1.305.76-1.605-2.665-.305-5.466-1.335-5.466-5.93 0-1.31.47-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.435.375.81 1.11.81 2.235 0 1.615-.015 2.915-.015 3.31 0 .315.21.69.825.57 4.77-1.59 8.205-6.09 8.205-11.39 0-6.627-5.373-12-12-12z"/>
-                        </svg>
-                    </a>
-                </div>
-                <p>Je m'appelle Théo, passionné dans le domaine de l'informatique, voici mon site dans toute sa splendeur. Vous retrouverez mes tp de cours, mes projets ainsi que mes rapports de stage. Bonne visite</p>
-                <div class="idea-card">
-                    <div class="about-box">Idée</div>
-                    <div class="idea-media">
-                        <video controls>
-                            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
-                            Votre navigateur ne supporte pas la vidéo.
-                        </video>
-                    </div>
-                    <div class="idea-links">
-                        <a href="https://github.com/tarkheo" target="_blank" rel="noopener noreferrer">Voir GitHub</a>
-                        <a href="contact.html">Contact</a>
-                        <a href="cv2.html">Mon CV</a>
+                    <div class="about-actions">
+                        <a href="tp.html" class="btn-primary-gold">Travaux Pratiques</a>
+                        <a href="cv2.html" class="btn-secondary-glass">Mon CV</a>
+                        <a href="contact.html" class="btn-secondary-glass">Contact</a>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <footer class="footer">2025-2027 Dautrevaux Théo Corporationn. Droits réservés et exclusifs</footer>
+            <!-- Indicateur scroll -->
+            <div class="scroll-cue">
+                <span>Scroller pour explorer</span>
+                <div class="scroll-line"></div>
+            </div>
+        </section>
+
+        <!-- 3. MANIFESTE À RATURE DYNAMIQUE -->
+        <section class="manifesto-section">
+            <div class="section-header-center">
+                <span class="section-eyebrow">01 // APPROCHE TECHNIQUE</span>
+                <h2 class="section-split-title" data-scramble>DE LA THÉORIE À L'INFRASTRUCTURE</h2>
+            </div>
+
+            <div class="strike-grid">
+                <article class="strike-card spotlight-card reveal-strike">
+                    <div class="strike-cross">×</div>
+                    <div class="strike-old"><span>Réseau plat non segmenté</span></div>
+                    <div class="strike-new">Architecture VLAN &amp; Trunk 802.1Q</div>
+                    <p>Segmentation logique des flux, routage inter-VLAN, adressage VLSM et filtrage précis par listes de contrôle d'accès (ACL) sur équipements Cisco.</p>
+                </article>
+
+                <article class="strike-card spotlight-card reveal-strike">
+                    <div class="strike-cross">×</div>
+                    <div class="strike-old"><span>Serveurs physiques isolés</span></div>
+                    <div class="strike-new">Virtualisation Proxmox &amp; Conteneurs</div>
+                    <p>Déploiement d'hyperviseurs Proxmox VE, conteneurs LXC légers, services Docker auto-hébergés et stratégies de sauvegarde et haute disponibilité.</p>
+                </article>
+
+                <article class="strike-card spotlight-card reveal-strike">
+                    <div class="strike-cross">×</div>
+                    <div class="strike-old"><span>Sécurité passive par défaut</span></div>
+                    <div class="strike-new">Durcissement, Pare-feu &amp; Audit</div>
+                    <p>Filtrage périmétrique sous pfSense, reconnaissance et audit de ports avec Nmap, analyse de trames Wireshark et gestion stricte des droits AD / Linux.</p>
+                </article>
+
+                <article class="strike-card spotlight-card reveal-strike">
+                    <div class="strike-cross">×</div>
+                    <div class="strike-old"><span>Tâches répétitives manuelles</span></div>
+                    <div class="strike-new">Automatisation Bash &amp; PowerShell</div>
+                    <p>Administration en ligne de commande sous Debian/Ubuntu et Windows Server, scripts de déploiement d'utilisateurs et supervision système.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 4. ACCORDÉON PARCOURS & FAQ -->
+        <section class="faq-section">
+            <div class="section-header-center">
+                <span class="section-eyebrow">02 // PROFIL &amp; PARCOURS</span>
+                <h2 class="section-split-title" data-scramble>PARCOURS &amp; SPÉCIALISATION</h2>
+            </div>
+
+            <div class="accordion-list">
+                <div class="accordion-item spotlight-card">
+                    <button type="button" class="accordion-trigger" aria-expanded="false">
+                        <span>Quel est mon parcours actuel en informatique ?</span>
+                        <span class="accordion-plus">+</span>
+                    </button>
+                    <div class="accordion-panel">
+                        <p>Je prépare un <strong>BTS SIO (Services Informatiques aux Organisations)</strong> spécialité <strong>SISR (Solutions d'Infrastructure, Systèmes et Réseaux)</strong>, avec une orientation pratique vers l'administration de serveurs Linux/Windows, les réseaux Cisco et la cybersécurité.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item spotlight-card">
+                    <button type="button" class="accordion-trigger" aria-expanded="false">
+                        <span>Quels environnements et outils est-ce que je maîtrise au quotidien ?</span>
+                        <span class="accordion-plus">+</span>
+                    </button>
+                    <div class="accordion-panel">
+                        <p>J'administre un homelab sous <strong>Proxmox VE, OpenMediaVault et Docker</strong>, et je pratique régulièrement sur <strong>Cisco Packet Tracer, Windows Server (Active Directory, GPO, NTFS), Debian/Ubuntu, pfSense, Nmap et Wireshark</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item spotlight-card">
+                    <button type="button" class="accordion-trigger" aria-expanded="false">
+                        <span>Que peut-on consulter sur ce portfolio ?</span>
+                        <span class="accordion-plus">+</span>
+                    </button>
+                    <div class="accordion-panel">
+                        <p>Tu peux visualiser et télécharger mes <strong>23+ fiches de TP et Labs</strong> classées par domaine, découvrir mes projets web et conteneurisés, lire mes rapports de stage et consulter mon CV à jour.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item spotlight-card">
+                    <button type="button" class="accordion-trigger" aria-expanded="false">
+                        <span>Quelles sont mes prochaines étapes professionnelles ?</span>
+                        <span class="accordion-plus">+</span>
+                    </button>
+                    <div class="accordion-panel">
+                        <p>Validation de ma deuxième année de BTS SIO SISR (dont mon stage de début 2027), suivie d'une poursuite d'études en <strong>Bac+3 en alternance</strong> orientée systèmes, réseaux et infrastructures cloud.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">2025-2027 Dautrevaux Théo Corporation. Droits réservés et exclusifs</footer>
 
     <script src="js/load-nav.js"></script>
     <script src="js/icons.js"></script>
