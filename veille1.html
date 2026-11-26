@@ -3,18 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Étude de cas : Ransomware en Entreprise | Portfolio Cybersécurité</title>
-  
-  <!-- Tailwind CSS via CDN -->
+  <title>Veille Cybersécurité : Ransomware en Entreprise — Portfolio Théo</title>
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-    <script src="js/navbar.js"></script>
-  
-  <!-- Google Fonts: Inter & Outfit -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Font Awesome Icons -->
+
+  <!-- Feuille de style principale du portfolio (navbar + thème violet & or) -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+
+  <!-- Icônes Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <script>
@@ -23,22 +21,14 @@
       theme: {
         extend: {
           colors: {
-            midnight: '#070311',
-            violetDeep: '#110926',
-            violetCard: '#1a0e38',
-            violetBorder: '#3d246c',
+            midnight: '#090312',
+            violetDeep: '#120724',
+            violetCard: '#180c30',
+            violetBorder: '#35205e',
             gold: {
-              300: '#fef08a',
-              400: '#fde047',
-              500: '#eab308',
               accent: '#d4af37',
-              light: '#f7e7a9',
-              dark: '#997a15'
+              light: '#f3e5ab'
             }
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Outfit', 'sans-serif']
           }
         }
       }
@@ -46,437 +36,383 @@
   </script>
 
   <style>
-    /* Custom background ambient glows and glassmorphism */
-    body {
-      background-color: #070311;
-      background-image: 
-        radial-gradient(at 0% 0%, rgba(147, 51, 234, 0.18) 0px, transparent 50%),
-        radial-gradient(at 100% 0%, rgba(212, 175, 55, 0.12) 0px, transparent 40%),
-        radial-gradient(at 50% 50%, rgba(88, 28, 135, 0.15) 0px, transparent 60%),
-        radial-gradient(at 100% 100%, rgba(126, 34, 206, 0.12) 0px, transparent 50%);
-      background-attachment: fixed;
+    .glass-panel {
+      background: rgba(16, 8, 34, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .glass-card {
-      background: rgba(26, 14, 56, 0.65);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(139, 92, 246, 0.25);
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .glass-card:hover {
+    .glass-panel:hover {
       border-color: rgba(212, 175, 55, 0.5);
-      transform: translateY(-2px);
-      box-shadow: 0 14px 35px -10px rgba(17, 9, 38, 0.9), 0 0 20px -3px rgba(212, 175, 55, 0.15);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), 0 0 22px rgba(124, 58, 237, 0.18);
     }
 
-    .gold-gradient-text {
-      background: linear-gradient(135deg, #ffffff 15%, #f7e7a9 50%, #d4af37 85%);
+    .gold-title {
+      background: linear-gradient(135deg, #ffffff 10%, #f3e5ab 50%, #d4af37 90%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
-    .gold-border-glow {
-      box-shadow: 0 0 15px -3px rgba(212, 175, 55, 0.25);
-    }
-
-    .timeline-line {
-      background: linear-gradient(180deg, #d4af37 0%, #8b5cf6 60%, rgba(139, 92, 246, 0.1) 100%);
-    }
-
-    /* Scrollbar styling */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #070311;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #2b1850;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
+    .step-tab.active {
       background: #d4af37;
+      color: #090312;
+      border-color: #d4af37;
+      font-weight: 600;
+    }
+
+    @media print {
+      header.site-header, .hamburger, .no-print { display: none !important; }
+      body { padding-top: 0 !important; background: #fff !important; color: #000 !important; }
     }
   </style>
 </head>
-<body class="text-slate-200 antialiased font-sans selection:bg-gold-accent selection:text-midnight min-h-screen">
+<body class="text-slate-200 antialiased min-h-screen">
 
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
-    
-    <!-- Top Action / Tag Bar -->
-    <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-violet-950/80 border border-violet-500/40 text-gold-light shadow-inner">
-        <span class="w-2 h-2 rounded-full bg-gold-accent animate-pulse"></span>
-        Cyber Threat Intelligence &bull; Case Report
-      </div>
+  <!-- Barre de navigation partagée du portfolio -->
+  <script src="js/navbar.js"></script>
 
-      <div class="flex items-center gap-3">
-        <button onclick="window.print()" class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-violet-900/40 hover:bg-violet-800/60 border border-violet-700/40 text-slate-300 hover:text-white transition-all flex items-center gap-2 cursor-pointer">
-          <i class="fa-solid fa-print text-gold-accent"></i> Exporter
-        </button>
-        <span class="text-xs text-slate-400 border border-violet-900/60 bg-black/40 px-3 py-1.5 rounded-lg">
-          <i class="fa-solid fa-shield-halved text-gold-accent mr-1"></i> MITRE ATT&CK Mapping
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-16">
+
+    <!-- ============================================
+         1. EN-TÊTE SYNTHÉTIQUE & SOMMAIRE RAPIDE
+         ============================================ -->
+    <header class="glass-panel rounded-2xl p-6 sm:p-9 mb-8 relative overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-violet-950/90 border border-gold-accent/40 text-gold-light">
+          <span class="w-2 h-2 rounded-full bg-gold-accent"></span>
+          Veille Cyber &bull; Étude de cas SISR
         </span>
-      </div>
-    </div>
 
-    <!-- Header Section -->
-    <header class="relative glass-card rounded-2xl p-6 sm:p-10 mb-12 overflow-hidden border border-violet-500/30">
-      <!-- Decorative background orb -->
-      <div class="absolute -right-16 -top-16 w-64 h-64 bg-gold-accent/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-purple-600/15 rounded-full blur-3xl pointer-events-none"></div>
-      
-      <div class="relative z-10 max-w-3xl">
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display tracking-tight leading-tight mb-4">
-          <span class="gold-gradient-text">Étude de cas : Ransomware</span> en entreprise
-        </h1>
-        <p class="text-base sm:text-lg text-slate-300 font-light leading-relaxed mb-6">
-          Analyse méthodique du cycle d'attaque, contre-mesures opérationnelles et retours d'expérience récents pour renforcer la posture cyber.
-        </p>
-        
-        <!-- Metadata pills -->
-        <div class="flex flex-wrap gap-3 text-xs sm:text-sm">
-          <span class="bg-violetDeep/90 text-slate-300 border border-violetBorder px-3 py-1.5 rounded-md flex items-center gap-2">
-            <i class="fa-solid fa-crosshairs text-gold-accent"></i> <strong>Cible d'étude :</strong> Colonial Pipeline
+        <div class="flex items-center gap-2.5 no-print">
+          <span class="text-xs text-slate-400 bg-black/35 border border-violetBorder px-3 py-1.5 rounded-lg">
+            <i class="fa-solid fa-shield-halved text-gold-accent mr-1"></i> MITRE ATT&amp;CK
           </span>
-          <span class="bg-violetDeep/90 text-slate-300 border border-violetBorder px-3 py-1.5 rounded-md flex items-center gap-2">
-            <i class="fa-solid fa-skull-crossbones text-gold-accent"></i> <strong>Menace :</strong> DarkSide Ransomware-as-a-Service
-          </span>
-          <span class="bg-violetDeep/90 text-slate-300 border border-violetBorder px-3 py-1.5 rounded-md flex items-center gap-2">
-            <i class="fa-solid fa-clock-rotate-left text-gold-accent"></i> <strong>Période :</strong> Mai 2021
-          </span>
+          <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-gold-accent/15 hover:bg-gold-accent hover:text-midnight border border-gold-accent/40 text-gold-light transition-colors cursor-pointer">
+            <i class="fa-solid fa-print mr-1"></i> Imprimer / PDF
+          </button>
+        </div>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-3">
+        <span class="gold-title">Ransomware en entreprise</span>
+      </h1>
+      <p class="text-slate-300 text-base sm:text-lg max-w-3xl leading-relaxed mb-6">
+        Décryptage de l'attaque <strong>Colonial Pipeline (DarkSide)</strong> : comment une faille d'accès distant paralyse une infrastructure critique, et quelles parades déployer en entreprise.
+      </p>
+
+      <!-- Fiche d'identité du cas en 3 badges alignés -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-5 border-t border-violetBorder/70 text-sm">
+        <div class="flex items-center gap-3 bg-midnight/60 px-4 py-2.5 rounded-xl border border-violetBorder/60">
+          <i class="fa-solid fa-crosshairs text-gold-accent"></i>
+          <div>
+            <span class="block text-[11px] uppercase tracking-wider text-slate-400">Cible étudiée</span>
+            <strong class="text-white">Colonial Pipeline (USA)</strong>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 bg-midnight/60 px-4 py-2.5 rounded-xl border border-violetBorder/60">
+          <i class="fa-solid fa-skull-crossbones text-gold-accent"></i>
+          <div>
+            <span class="block text-[11px] uppercase tracking-wider text-slate-400">Groupe &amp; Malware</span>
+            <strong class="text-white">DarkSide (RaaS)</strong>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 bg-midnight/60 px-4 py-2.5 rounded-xl border border-violetBorder/60">
+          <i class="fa-solid fa-calendar-days text-gold-accent"></i>
+          <div>
+            <span class="block text-[11px] uppercase tracking-wider text-slate-400">Date &amp; Vecteur</span>
+            <strong class="text-white">Mai 2021 &bull; VPN sans MFA</strong>
+          </div>
         </div>
       </div>
     </header>
 
-    <!-- SECTION 1: Chronological Attack Cycle & Mitigation -->
-    <section class="mb-16">
-      <div class="flex items-center gap-3 mb-8">
-        <div class="w-8 h-8 rounded-lg bg-gold-accent/15 border border-gold-accent/50 flex items-center justify-center text-gold-accent">
-          <i class="fa-solid fa-diagram-project text-sm"></i>
-        </div>
-        <div>
-          <h2 class="text-xl sm:text-2xl font-bold font-display text-white tracking-wide">
-            Déroulement chronologique & Contre-mesures
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-400">Analyse de la kill-chain étape par étape et défenses applicables</p>
-        </div>
-      </div>
-
-      <div class="relative pl-6 sm:pl-10 space-y-8">
-        <!-- Vertical timeline line -->
-        <div class="absolute left-2.5 sm:left-4 top-4 bottom-4 w-0.5 timeline-line rounded-full"></div>
-
-        <!-- Step 1 -->
-        <div class="relative group">
-          <!-- Timeline node icon -->
-          <div class="absolute -left-6 sm:-left-10 top-5 w-6 h-6 rounded-full bg-midnight border-2 border-gold-accent flex items-center justify-center shadow-md">
-            <span class="w-2 h-2 rounded-full bg-gold-accent"></span>
+    <!-- ============================================
+         2. CHIFFRES CLÉS DE L'IMPACT (EN UN COUP D'ŒIL)
+         ============================================ -->
+    <section class="mb-12" aria-label="Chiffres clés de l'incident">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-gold-accent">
+          <div class="flex items-center justify-between text-xs uppercase tracking-wider text-gold-accent font-semibold mb-1">
+            <span>Rançon versée</span>
+            <i class="fa-solid fa-sack-dollar"></i>
           </div>
-
-          <div class="glass-card rounded-xl p-5 sm:p-6 border border-violetBorder">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span class="text-xs font-bold uppercase tracking-wider text-gold-accent bg-gold-accent/10 px-2.5 py-1 rounded border border-gold-accent/30">
-                Étape 01 &bull; Initial Access (TA0001)
-              </span>
-              <span class="text-xs text-slate-400 font-mono">Vecteur : Compte d'accès distants</span>
-            </div>
-            
-            <h3 class="text-lg sm:text-xl font-bold text-white mb-2">Accès initial via VPN d'entreprise</h3>
-            
-            <div class="bg-red-950/25 border-l-2 border-red-500/60 p-3.5 rounded-r-lg mb-4 text-sm text-slate-300">
-              <p><strong class="text-red-300"><i class="fa-solid fa-bug mr-1"></i> Vecteur d'attaque :</strong> Les attaquants ont exploité un compte VPN inactif dont le mot de passe avait fuité sur le Darknet. Aucun mécanisme d'authentification multifacteur (MFA) n'était configuré sur ce compte dormant.</p>
-            </div>
-
-            <!-- Countermeasure block -->
-            <div class="bg-gradient-to-r from-violet-950/80 to-violetDeep/80 rounded-lg p-4 border border-violet-500/30">
-              <h4 class="text-xs uppercase font-bold tracking-wider text-gold-light mb-2 flex items-center gap-1.5">
-                <i class="fa-solid fa-shield text-gold-accent"></i> Comment contrer efficacement :
-              </h4>
-              <ul class="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
-                <li><strong class="text-white">MFA obligatoire :</strong> Enrôlement strict sans exception sur tous les portails distants (VPN, VDI, SSO).</li>
-                <li><strong class="text-white">Revue des accès dormants :</strong> Automatisation de la révocation des sessions et comptes inactifs depuis plus de 30 jours.</li>
-                <li><strong class="text-white">Threat Intelligence :</strong> Surveillance active des fuites d'identifiants d'entreprise (*credential monitoring*).</li>
-              </ul>
-            </div>
-          </div>
+          <div class="text-3xl font-extrabold text-white mb-1">4,4 M$ <span class="text-sm font-normal text-slate-400">(75 BTC)</span></div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            2,3 M$ récupérés ensuite par le FBI, mais plusieurs dizaines de millions de dollars de pertes totales.
+          </p>
         </div>
 
-        <!-- Step 2 -->
-        <div class="relative group">
-          <div class="absolute -left-6 sm:-left-10 top-5 w-6 h-6 rounded-full bg-midnight border-2 border-gold-accent flex items-center justify-center shadow-md">
-            <span class="w-2 h-2 rounded-full bg-gold-accent"></span>
+        <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-purple-400">
+          <div class="flex items-center justify-between text-xs uppercase tracking-wider text-purple-300 font-semibold mb-1">
+            <span>Paralysie opérationnelle</span>
+            <i class="fa-solid fa-gas-pump"></i>
           </div>
-
-          <div class="glass-card rounded-xl p-5 sm:p-6 border border-violetBorder">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span class="text-xs font-bold uppercase tracking-wider text-gold-accent bg-gold-accent/10 px-2.5 py-1 rounded border border-gold-accent/30">
-                Étape 02 &bull; Discovery & Lateral Movement (TA0007 / TA0008)
-              </span>
-              <span class="text-xs text-slate-400 font-mono">Pivot interne IT</span>
-            </div>
-            
-            <h3 class="text-lg sm:text-xl font-bold text-white mb-2">Reconnaissance & Mouvement latéral</h3>
-            
-            <div class="bg-red-950/25 border-l-2 border-red-500/60 p-3.5 rounded-r-lg mb-4 text-sm text-slate-300">
-              <p><strong class="text-red-300"><i class="fa-solid fa-network-wired mr-1"></i> Vecteur d'attaque :</strong> Les pirates ont scanné le réseau interne, cartographié les serveurs critiques et les contrôleurs de domaine (Active Directory) et compromis des identifiants administratifs.</p>
-            </div>
-
-            <!-- Countermeasure block -->
-            <div class="bg-gradient-to-r from-violet-950/80 to-violetDeep/80 rounded-lg p-4 border border-violet-500/30">
-              <h4 class="text-xs uppercase font-bold tracking-wider text-gold-light mb-2 flex items-center gap-1.5">
-                <i class="fa-solid fa-shield text-gold-accent"></i> Comment contrer efficacement :
-              </h4>
-              <ul class="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
-                <li><strong class="text-white">Moindre privilège (Zero Trust) :</strong> Suppression des comptes administrateurs locaux uniformes (implémentation de LAPS / PAM).</li>
-                <li><strong class="text-white">Détection comportementale EDR :</strong> Blocage de l'usage détourné d'outils d'administration (Mimikatz, PowerShell obfusqué, WMI).</li>
-                <li><strong class="text-white">Segmentation réseau :</strong> Cloisonnement strict entre le réseau bureautique (IT) et les environnements opérationnels/industriels (OT).</li>
-              </ul>
-            </div>
-          </div>
+          <div class="text-3xl font-extrabold text-white mb-1">6 jours <span class="text-sm font-normal text-slate-400">d'arrêt</span></div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Coupure de 8 850 km d'oléoducs alimentant 45 % de la côte Est américaine en carburant.
+          </p>
         </div>
 
-        <!-- Step 3 -->
-        <div class="relative group">
-          <div class="absolute -left-6 sm:-left-10 top-5 w-6 h-6 rounded-full bg-gold-accent border-2 border-violet-900 flex items-center justify-center shadow-md">
-            <span class="w-2 h-2 rounded-full bg-midnight"></span>
+        <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-gold-accent">
+          <div class="flex items-center justify-between text-xs uppercase tracking-wider text-gold-accent font-semibold mb-1">
+            <span>Double extorsion</span>
+            <i class="fa-solid fa-database"></i>
           </div>
-
-          <div class="glass-card rounded-xl p-5 sm:p-6 border border-violetBorder">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span class="text-xs font-bold uppercase tracking-wider text-gold-accent bg-gold-accent/10 px-2.5 py-1 rounded border border-gold-accent/30">
-                Étape 03 &bull; Exfiltration (TA0010)
-              </span>
-              <span class="text-xs text-slate-400 font-mono">Double Extorsion</span>
-            </div>
-            
-            <h3 class="text-lg sm:text-xl font-bold text-white mb-2">Exfiltration massive de données</h3>
-            
-            <div class="bg-red-950/25 border-l-2 border-red-500/60 p-3.5 rounded-r-lg mb-4 text-sm text-slate-300">
-              <p><strong class="text-red-300"><i class="fa-solid fa-file-export mr-1"></i> Vecteur d'attaque :</strong> Environ 100 Go de données sensibles et confidentielles ont été volés en quelques heures vers des serveurs contrôlés par DarkSide pour forcer le paiement sous menace de fuite publique.</p>
-            </div>
-
-            <!-- Countermeasure block -->
-            <div class="bg-gradient-to-r from-violet-950/80 to-violetDeep/80 rounded-lg p-4 border border-violet-500/30">
-              <h4 class="text-xs uppercase font-bold tracking-wider text-gold-light mb-2 flex items-center gap-1.5">
-                <i class="fa-solid fa-shield text-gold-accent"></i> Comment contrer efficacement :
-              </h4>
-              <ul class="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
-                <li><strong class="text-white">DLP (Data Loss Prevention) :</strong> Détection et blocage des transferts de volumes inhabituels vers des IP externes non approuvées.</li>
-                <li><strong class="text-white">Filtrage de sortie (Egress Filtering) :</strong> Blocage strict des protocoles de téléversement (ex. services de partage cloud, Mega, pastebins).</li>
-                <li><strong class="text-white">Chiffrement des données au repos :</strong> Protection cryptographique des bases de données et des partages sensibles.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 4 -->
-        <div class="relative group">
-          <div class="absolute -left-6 sm:-left-10 top-5 w-6 h-6 rounded-full bg-midnight border-2 border-gold-accent flex items-center justify-center shadow-md">
-            <span class="w-2 h-2 rounded-full bg-gold-accent"></span>
-          </div>
-
-          <div class="glass-card rounded-xl p-5 sm:p-6 border border-violetBorder">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span class="text-xs font-bold uppercase tracking-wider text-gold-accent bg-gold-accent/10 px-2.5 py-1 rounded border border-gold-accent/30">
-                Étape 04 &bull; Impact (TA0040)
-              </span>
-              <span class="text-xs text-slate-400 font-mono">Payload & Rançon</span>
-            </div>
-            
-            <h3 class="text-lg sm:text-xl font-bold text-white mb-2">Chiffrement & Paralysie du SI</h3>
-            
-            <div class="bg-red-950/25 border-l-2 border-red-500/60 p-3.5 rounded-r-lg mb-4 text-sm text-slate-300">
-              <p><strong class="text-red-300"><i class="fa-solid fa-lock mr-1"></i> Vecteur d'attaque :</strong> Déploiement et exécution du binaire de rançongiciel DarkSide sur les systèmes de facturation et d'exploitation IT, chiffrant les volumes et affichant une note de rançon.</p>
-            </div>
-
-            <!-- Countermeasure block -->
-            <div class="bg-gradient-to-r from-violet-950/80 to-violetDeep/80 rounded-lg p-4 border border-violet-500/30">
-              <h4 class="text-xs uppercase font-bold tracking-wider text-gold-light mb-2 flex items-center gap-1.5">
-                <i class="fa-solid fa-shield text-gold-accent"></i> Comment contrer efficacement :
-              </h4>
-              <ul class="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
-                <li><strong class="text-white">Sauvegardes 3-2-1 immuables :</strong> Copies hors-ligne (*air-gapped*) ou immuables (*WORM*), testées régulièrement pour valider le RTO/RPO.</li>
-                <li><strong class="text-white">Contrôle d'intégrité & Whitelisting :</strong> Blocage de l'exécution de binaires non signés via AppLocker ou Windows Defender Application Control (WDAC).</li>
-                <li><strong class="text-white">Plan de réponse à incident (CSIRP) :</strong> Capacité d'isolation réseau instantanée et pré-qualification d'une cellule de crise.</li>
-              </ul>
-            </div>
-          </div>
+          <div class="text-3xl font-extrabold text-white mb-1">100 Go <span class="text-sm font-normal text-slate-400">volés</span></div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Données exfiltrées avant le chiffrement, déclenchant des pénuries et des directives fédérales (TSA).
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: Impact & Business Consequences -->
-    <section class="mb-16">
-      <div class="flex items-center gap-3 mb-8">
-        <div class="w-8 h-8 rounded-lg bg-gold-accent/15 border border-gold-accent/50 flex items-center justify-center text-gold-accent">
-          <i class="fa-solid fa-chart-line text-sm"></i>
-        </div>
+    <!-- ============================================
+         3. DÉROULEMENT DE L'ATTAQUE & PARADES SISR
+         ============================================ -->
+    <section class="mb-14">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
-          <h2 class="text-xl sm:text-2xl font-bold font-display text-white tracking-wide">
-            Conséquences pour l'entreprise
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-400">Pertes tangibles, réputation et répercussions nationales</p>
+          <span class="text-xs font-semibold uppercase tracking-widest text-gold-accent">01 // Kill-Chain &amp; Défense</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Chronologie &amp; Contre-mesures</h2>
+        </div>
+
+        <!-- Filtre rapide par étape -->
+        <div class="flex flex-wrap gap-2 no-print" role="tablist" aria-label="Filtrer les étapes">
+          <button type="button" class="step-tab active px-3 py-1.5 rounded-lg text-xs border border-violetBorder bg-violetCard text-slate-200 transition-all cursor-pointer" data-step="all">Toutes (4)</button>
+          <button type="button" class="step-tab px-3 py-1.5 rounded-lg text-xs border border-violetBorder bg-violetCard text-slate-200 transition-all cursor-pointer" data-step="1">01. Accès</button>
+          <button type="button" class="step-tab px-3 py-1.5 rounded-lg text-xs border border-violetBorder bg-violetCard text-slate-200 transition-all cursor-pointer" data-step="2">02. Pivot</button>
+          <button type="button" class="step-tab px-3 py-1.5 rounded-lg text-xs border border-violetBorder bg-violetCard text-slate-200 transition-all cursor-pointer" data-step="3">03. Vol</button>
+          <button type="button" class="step-tab px-3 py-1.5 rounded-lg text-xs border border-violetBorder bg-violetCard text-slate-200 transition-all cursor-pointer" data-step="4">04. Impact</button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Impact Financial -->
-        <div class="glass-card rounded-2xl p-6 border-t-2 border-t-gold-accent flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-xs font-semibold uppercase tracking-wider text-gold-accent">Pertes Financières</span>
-              <div class="w-8 h-8 rounded-lg bg-gold-accent/10 flex items-center justify-center text-gold-accent">
-                <i class="fa-solid fa-sack-dollar"></i>
-              </div>
-            </div>
-            <div class="text-3xl sm:text-4xl font-extrabold text-white font-display mb-2">4,4 M$</div>
-            <p class="text-xs text-gold-light font-medium mb-3">Versés en Bitcoins (75 BTC)</p>
-            <p class="text-sm text-slate-300 leading-relaxed">
-              Même si 2,3 M$ ont été saisis ultérieurement par le FBI, le coût total a grimpé à plusieurs dizaines de millions de dollars avec les frais légaux, l'investigation forensic et la reconstruction du SI.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-violetBorder text-xs text-slate-400 font-mono">
-            Ransomware payout + forensics
-          </div>
-        </div>
+      <div class="space-y-5" id="killChainList">
 
-        <!-- Impact Operational -->
-        <div class="glass-card rounded-2xl p-6 border-t-2 border-t-violet-400 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-xs font-semibold uppercase tracking-wider text-purple-300">Arrêt Opérationnel</span>
-              <div class="w-8 h-8 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-300">
-                <i class="fa-solid fa-gas-pump"></i>
-              </div>
+        <!-- ÉTAPE 1 -->
+        <article class="glass-panel rounded-2xl p-5 sm:p-6 kill-step" data-step="1">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-violetBorder/70">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-gold-accent text-midnight font-bold text-sm flex items-center justify-center">01</span>
+              <h3 class="text-lg sm:text-xl font-bold text-white">Accès initial via VPN</h3>
             </div>
-            <div class="text-3xl sm:text-4xl font-extrabold text-white font-display mb-2">8 850 km</div>
-            <p class="text-xs text-purple-300 font-medium mb-3">Pipeline paralysé pendant 6 jours</p>
-            <p class="text-sm text-slate-300 leading-relaxed">
-              Par précaution et par incapacité de facturer, l'infrastructure transportant 45% des carburants de la côte Est américaine a été coupée, créant une crise logistique immédiate.
-            </p>
+            <span class="text-xs font-mono text-gold-light bg-gold-accent/10 border border-gold-accent/30 px-2.5 py-1 rounded">
+              MITRE TA0001 &bull; Initial Access
+            </span>
           </div>
-          <div class="mt-4 pt-3 border-t border-violetBorder text-xs text-slate-400 font-mono">
-            Critical infrastructure outage
-          </div>
-        </div>
 
-        <!-- Impact Reputational & Regulatory -->
-        <div class="glass-card rounded-2xl p-6 border-t-2 border-t-gold-accent flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-xs font-semibold uppercase tracking-wider text-gold-accent">Impact Systémique</span>
-              <div class="w-8 h-8 rounded-lg bg-gold-accent/10 flex items-center justify-center text-gold-accent">
-                <i class="fa-solid fa-landmark"></i>
-              </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-red-950/25 border border-red-500/30 rounded-xl p-4">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-red-300 mb-2">
+                <i class="fa-solid fa-bug mr-1.5"></i> Ce qui s'est passé
+              </h4>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Exploitation d'un <strong>compte VPN ancien et inactif</strong> dont le mot de passe avait fuité sur le Darknet, sans aucune double authentification (MFA).
+              </p>
             </div>
-            <div class="text-3xl sm:text-4xl font-extrabold text-white font-display mb-2">Crise US</div>
-            <p class="text-xs text-gold-light font-medium mb-3">Panique & décrets présidentiels</p>
-            <p class="text-sm text-slate-300 leading-relaxed">
-              Pénuries aux stations-service, panique des usagers, convocation des dirigeants devant le Congrès et adoption de directives de cybersécurité fédérales contraignantes (TSA directives).
-            </p>
+
+            <div class="bg-violetDeep/90 border border-gold-accent/25 rounded-xl p-4">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-gold-accent mb-2">
+                <i class="fa-solid fa-shield-halved mr-1.5"></i> Comment contrer
+              </h4>
+              <ul class="text-sm text-slate-300 space-y-1.5">
+                <li><strong class="text-white">MFA obligatoire :</strong> sur tous les accès distants (VPN, VDI, SSO).</li>
+                <li><strong class="text-white">Hygiène AD :</strong> désactivation automatique des comptes dormants (&gt; 30 jours).</li>
+                <li><strong class="text-white">Veille fuites :</strong> surveillance des identifiants compromis.</li>
+              </ul>
+            </div>
           </div>
-          <div class="mt-4 pt-3 border-t border-violetBorder text-xs text-slate-400 font-mono">
-            Federal regulatory oversight
+        </article>
+
+        <!-- ÉTAPE 2 -->
+        <article class="glass-panel rounded-2xl p-5 sm:p-6 kill-step" data-step="2">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-violetBorder/70">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-gold-accent text-midnight font-bold text-sm flex items-center justify-center">02</span>
+              <h3 class="text-lg sm:text-xl font-bold text-white">Reconnaissance &amp; Mouvement latéral</h3>
+            </div>
+            <span class="text-xs font-mono text-gold-light bg-gold-accent/10 border border-gold-accent/30 px-2.5 py-1 rounded">
+              MITRE TA0007 / TA0008
+            </span>
           </div>
-        </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-red-950/25 border border-red-500/30 rounded-xl p-4">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-red-300 mb-2">
+                <i class="fa-solid fa-network-wired mr-1.5"></i> Ce qui s'est passé
+              </h4>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Scan du réseau interne, repérage de l'<strong>Active Directory</strong> et élévation de privilèges vers des comptes administrateurs.
+              </p>
+            </div>
+
+            <div class="bg-violetDeep/90 border border-gold-accent/25 rounded-xl p-4">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-gold-accent mb-2">
+                <i class="fa-solid fa-shield-halved mr-1.5"></i> Comment contrer
+              </h4>
+              <ul class="text-sm text-slate-300 space-y-1.5">
+                <li><strong class="text-white">Moindre privilège :</strong> déploiement de LAPS / PAM et tiering Active Directory.</li>
+                <li><strong class="text-white">Cloisonnement VLAN :</strong> séparation stricte entre réseau bureautique (IT) et industriel (OT).</li>
+                <li><strong class="text-white">Sondes EDR :</strong> détection des scripts PowerShell suspects et dumps d'identifiants.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- ÉTAPE 3 -->
+        <article class="glass-panel rounded-2xl p-5 sm:p-6 kill-step" data-step="3">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-violetBorder/70">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-gold-accent text-midnight font-bold text-sm flex items-center justify-center">03</span>
+              <h3 class="text-lg sm:text-xl font-bold text-white">Exfiltration de 100 Go de données</h3>
+            </div>
+            <span class="text-xs font-mono text-gold-light bg-gold-accent/10 border border-gold-accent/30 px-2.5 py-1 rounded">
+              MITRE TA0010 &bull; Exfiltration
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-red-950/25 border border-red-500/30 rounded-xl p-4">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-red-300 mb-2">
+                <i class="fa-solid fa-file-export mr-1.5"></i> Ce qui s'est passé
+              </h4>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Transfert massif de <strong>100 Go de fichiers sensibles</strong> en quelques heures vers les serveurs de DarkSide pour faire pression avant le chiffrement.
+              </p>
+            </div>
+
+            <div class="bg-violetDeep/90 border border-gold-accent/25 rounded-xl p-4">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-gold-accent mb-2">
+                <i class="fa-solid fa-shield-halved mr-1.5"></i> Comment contrer
+              </h4>
+              <ul class="text-sm text-slate-300 space-y-1.5">
+                <li><strong class="text-white">Filtrage sortant (Egress) :</strong> blocage des flux vers les clouds publics non autorisés.</li>
+                <li><strong class="text-white">Solution DLP :</strong> alerte sur les transferts de volumes sortants inhabituels.</li>
+                <li><strong class="text-white">Chiffrement au repos :</strong> protection des partages et bases critiques.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- ÉTAPE 4 -->
+        <article class="glass-panel rounded-2xl p-5 sm:p-6 kill-step" data-step="4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-violetBorder/70">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-gold-accent text-midnight font-bold text-sm flex items-center justify-center">04</span>
+              <h3 class="text-lg sm:text-xl font-bold text-white">Chiffrement &amp; Demande de rançon</h3>
+            </div>
+            <span class="text-xs font-mono text-gold-light bg-gold-accent/10 border border-gold-accent/30 px-2.5 py-1 rounded">
+              MITRE TA0040 &bull; Impact
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-red-950/25 border border-red-500/30 rounded-xl p-4">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-red-300 mb-2">
+                <i class="fa-solid fa-lock mr-1.5"></i> Ce qui s'est passé
+              </h4>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Exécution du ransomware sur les serveurs de facturation IT, imposant l'arrêt préventif de tout le réseau d'oléoducs.
+              </p>
+            </div>
+
+            <div class="bg-violetDeep/90 border border-gold-accent/25 rounded-xl p-4">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-gold-accent mb-2">
+                <i class="fa-solid fa-shield-halved mr-1.5"></i> Comment contrer
+              </h4>
+              <ul class="text-sm text-slate-300 space-y-1.5">
+                <li><strong class="text-white">Sauvegarde 3-2-1 immuable :</strong> copies hors-ligne (WORM) avec tests de restauration PRA.</li>
+                <li><strong class="text-white">AppLocker / WDAC :</strong> blocage des exécutables non signés.</li>
+                <li><strong class="text-white">Plan de crise (PCA/PRA) :</strong> isolation réseau immédiate des segments touchés.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
       </div>
     </section>
 
-    <!-- SECTION 3: Recent Similar Attacks -->
+    <!-- ============================================
+         4. ATTAQUES RÉCENTES SIMILAIRES
+         ============================================ -->
     <section class="mb-12">
-      <div class="flex items-center gap-3 mb-8">
-        <div class="w-8 h-8 rounded-lg bg-gold-accent/15 border border-gold-accent/50 flex items-center justify-center text-gold-accent">
-          <i class="fa-solid fa-satellite-dish text-sm"></i>
-        </div>
-        <div>
-          <h2 class="text-xl sm:text-2xl font-bold font-display text-white tracking-wide">
-            Attaques récentes similaires
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-400">Cas documentés récents avec vecteurs et répercussions</p>
-        </div>
+      <div class="mb-6">
+        <span class="text-xs font-semibold uppercase tracking-widest text-gold-accent">02 // Comparatif Récent</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Deux autres cas majeurs</h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Attack 1: Change Healthcare -->
-        <article class="glass-card rounded-2xl p-6 flex flex-col justify-between border border-violetBorder">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Cas 1 -->
+        <article class="glass-panel rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-xs font-bold text-gold-accent bg-gold-accent/10 px-2.5 py-1 rounded border border-gold-accent/25">
+              <span class="text-xs font-semibold text-gold-accent bg-gold-accent/10 px-2.5 py-1 rounded border border-gold-accent/30">
                 Santé &bull; Février 2024
               </span>
               <span class="text-xs font-mono text-purple-300">ALPHV / BlackCat</span>
             </div>
-            
-            <h3 class="text-xl font-bold text-white mb-2">Change Healthcare (UnitedHealth Group)</h3>
-            
-            <p class="text-sm text-slate-300 mb-4 leading-relaxed">
-              Infiltration via un serveur Citrix d'accès distant qui ne disposait pas d'authentification multifacteur activée. Les assaillants ont dérobé et chiffré des dossiers de santé massifs.
-            </p>
 
-            <div class="space-y-2 mb-4 text-xs sm:text-sm bg-violet-950/60 p-3.5 rounded-lg border border-violet-800/40">
-              <div class="flex items-start gap-2">
-                <i class="fa-solid fa-triangle-exclamation text-gold-accent mt-0.5"></i>
-                <span><strong>Impact :</strong> Blocage national des paiements d'ordonnances médicales et remboursements aux États-Unis.</span>
+            <h3 class="text-xl font-bold text-white mb-4">Change Healthcare</h3>
+
+            <dl class="space-y-3 text-sm">
+              <div class="bg-midnight/60 p-3 rounded-xl border border-violetBorder/60">
+                <dt class="text-xs uppercase text-slate-400 font-semibold mb-0.5">Point d'entrée</dt>
+                <dd class="text-slate-200">Portail Citrix d'accès distant exposé sans authentification multifacteur (MFA).</dd>
               </div>
-              <div class="flex items-start gap-2">
-                <i class="fa-solid fa-money-bill-wave text-gold-accent mt-0.5"></i>
-                <span><strong>Coût global :</strong> Chiffré à plus de <strong>3 milliards de dollars</strong> (rançon, réponse et manque à gagner).</span>
+              <div class="bg-midnight/60 p-3 rounded-xl border border-violetBorder/60">
+                <dt class="text-xs uppercase text-slate-400 font-semibold mb-0.5">Conséquences</dt>
+                <dd class="text-slate-200">Blocage national des ordonnances et remboursements santé aux États-Unis (<strong>&gt; 3 Md$</strong> de coût global).</dd>
               </div>
-            </div>
+            </dl>
           </div>
 
-          <div class="pt-4 border-t border-violetBorder flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs text-slate-400">Sources vérifiées :</span>
-            <div class="flex gap-3 text-xs">
-              <a href="https://www.unitedhealthgroup.com" target="_blank" rel="noopener noreferrer" class="text-gold-accent hover:text-gold-light hover:underline flex items-center gap-1">
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> SEC 8-K
+          <div class="mt-5 pt-3 border-t border-violetBorder/70 flex items-center justify-between text-xs">
+            <span class="text-slate-400">Sources :</span>
+            <div class="flex gap-4">
+              <a href="https://www.unitedhealthgroup.com" target="_blank" rel="noopener noreferrer" class="text-gold-accent hover:text-gold-light hover:underline">
+                SEC 8-K <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
               </a>
-              <a href="https://www.cisa.gov" target="_blank" rel="noopener noreferrer" class="text-gold-accent hover:text-gold-light hover:underline flex items-center gap-1">
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Avis CISA / HHS
+              <a href="https://www.cisa.gov" target="_blank" rel="noopener noreferrer" class="text-gold-accent hover:text-gold-light hover:underline">
+                Avis CISA <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
               </a>
             </div>
           </div>
         </article>
 
-        <!-- Attack 2: MGM Resorts -->
-        <article class="glass-card rounded-2xl p-6 flex flex-col justify-between border border-violetBorder">
+        <!-- Cas 2 -->
+        <article class="glass-panel rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-xs font-bold text-gold-accent bg-gold-accent/10 px-2.5 py-1 rounded border border-gold-accent/25">
-                Hôtellerie / Loisirs &bull; Septembre 2023
+              <span class="text-xs font-semibold text-gold-accent bg-gold-accent/10 px-2.5 py-1 rounded border border-gold-accent/30">
+                Hôtellerie &bull; Septembre 2023
               </span>
-              <span class="text-xs font-mono text-purple-300">Scattered Spider / ALPHV</span>
+              <span class="text-xs font-mono text-purple-300">Scattered Spider</span>
             </div>
-            
-            <h3 class="text-xl font-bold text-white mb-2">MGM Resorts International</h3>
-            
-            <p class="text-sm text-slate-300 mb-4 leading-relaxed">
-              Attaque par ingénierie sociale téléphonique (vishing) ciblant le support informatique pour faire réinitialiser les identifiants et le MFA d'un collaborateur à privilèges repéré sur LinkedIn.
-            </p>
 
-            <div class="space-y-2 mb-4 text-xs sm:text-sm bg-violet-950/60 p-3.5 rounded-lg border border-violet-800/40">
-              <div class="flex items-start gap-2">
-                <i class="fa-solid fa-triangle-exclamation text-gold-accent mt-0.5"></i>
-                <span><strong>Impact :</strong> Systèmes de réservation, machines à sous et serrures électroniques de chambres hors-service à Las Vegas.</span>
+            <h3 class="text-xl font-bold text-white mb-4">MGM Resorts International</h3>
+
+            <dl class="space-y-3 text-sm">
+              <div class="bg-midnight/60 p-3 rounded-xl border border-violetBorder/60">
+                <dt class="text-xs uppercase text-slate-400 font-semibold mb-0.5">Point d'entrée</dt>
+                <dd class="text-slate-200">Ingénierie sociale téléphonique (vishing) auprès du support IT pour réinitialiser le MFA d'un admin.</dd>
               </div>
-              <div class="flex items-start gap-2">
-                <i class="fa-solid fa-money-bill-wave text-gold-accent mt-0.5"></i>
-                <span><strong>Coût global :</strong> Perte de chiffre d'affaires et de remédiation chiffrée à environ <strong>100 millions de dollars</strong>.</span>
+              <div class="bg-midnight/60 p-3 rounded-xl border border-violetBorder/60">
+                <dt class="text-xs uppercase text-slate-400 font-semibold mb-0.5">Conséquences</dt>
+                <dd class="text-slate-200">Arrêt des réservations, machines à sous et serrures électroniques à Las Vegas (<strong>~100 M$</strong> de pertes).</dd>
               </div>
-            </div>
+            </dl>
           </div>
 
-          <div class="pt-4 border-t border-violetBorder flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs text-slate-400">Sources vérifiées :</span>
-            <div class="flex gap-3 text-xs">
-              <a href="https://www.sec.gov" target="_blank" rel="noopener noreferrer" class="text-gold-accent hover:text-gold-light hover:underline flex items-center gap-1">
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Déclaration SEC
+          <div class="mt-5 pt-3 border-t border-violetBorder/70 flex items-center justify-between text-xs">
+            <span class="text-slate-400">Sources :</span>
+            <div class="flex gap-4">
+              <a href="https://www.sec.gov" target="_blank" rel="noopener noreferrer" class="text-gold-accent hover:text-gold-light hover:underline">
+                Rapport SEC <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
               </a>
-              <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a" target="_blank" rel="noopener noreferrer" class="text-gold-accent hover:text-gold-light hover:underline flex items-center gap-1">
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Alerte AA23-320A
+              <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a" target="_blank" rel="noopener noreferrer" class="text-gold-accent hover:text-gold-light hover:underline">
+                Alerte AA23-320A <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
               </a>
             </div>
           </div>
@@ -484,23 +420,43 @@
       </div>
     </section>
 
-    <!-- Key Takeaway / Executive Footer -->
-    <footer class="glass-card rounded-xl p-6 sm:p-8 border border-gold-accent/30 text-center relative overflow-hidden">
-      <div class="relative z-10 max-w-2xl mx-auto">
-        <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-gold-accent/15 border border-gold-accent text-gold-accent mb-3">
-          <i class="fa-solid fa-key text-base"></i>
+    <!-- ============================================
+         5. CONCLUSION / À RETENIR
+         ============================================ -->
+    <section class="glass-panel rounded-2xl p-6 sm:p-8 border border-gold-accent/35">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+        <div class="w-11 h-11 rounded-xl bg-gold-accent/15 border border-gold-accent/50 flex items-center justify-center text-gold-accent shrink-0">
+          <i class="fa-solid fa-key text-lg"></i>
         </div>
-        <h3 class="text-lg sm:text-xl font-bold font-display text-white mb-2">Enseignement majeur pour la gouvernance</h3>
-        <p class="text-sm text-slate-300 leading-relaxed mb-4">
-          Dans 100% de ces affaires critiques, le point d'entrée n'était pas un exploit *Zero-Day* complexe, mais une lacune d'hygiène d'identité de base (absence de MFA, compte dormant, procédure helpdesk laxiste). L'identité est devenue le véritable périmètre de sécurité de l'entreprise.
-        </p>
-        <div class="flex items-center justify-center gap-4 text-xs text-gold-accent font-semibold tracking-wider uppercase">
-          <span>#ZeroTrust</span> &bull; <span>#IdentityFirst</span> &bull; <span>#Resilience</span>
+        <div>
+          <h2 class="text-lg font-bold text-white mb-1">À retenir pour l'administration SISR</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Aucune de ces trois attaques ne repose sur une faille <em>Zero-Day</em> : toutes exploitent une faiblesse sur les identités (absence de MFA, compte dormant ou procédure helpdesk). La priorité absolue reste le trio <strong>MFA généralisé</strong>, <strong>segmentation réseau</strong> et <strong>sauvegardes immuables</strong>.
+          </p>
         </div>
       </div>
-    </footer>
+    </section>
 
   </main>
 
+  <footer class="footer">2025-2027 Dautrevaux Théo Corporation. Droits réservés et exclusifs</footer>
+
+  <!-- Scripts partagés du portfolio (icônes & comportement navbar) -->
+  <script src="js/load-nav.js"></script>
+  <script src="js/icons.js"></script>
+  <script>
+    // Filtrage interactif des étapes de la Kill-Chain
+    document.querySelectorAll('.step-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const selected = tab.dataset.step;
+        document.querySelectorAll('.step-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        document.querySelectorAll('.kill-step').forEach(card => {
+          card.style.display = (selected === 'all' || card.dataset.step === selected) ? '' : 'none';
+        });
+      });
+    });
+  </script>
 </body>
 </html>
